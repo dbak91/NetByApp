@@ -6,27 +6,27 @@ plugins {
 }
 
 android {
-    namespace = "com.netbyapp.firewall"
+    namespace = "uk.co.dbak91.netbyapp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.netbyapp.firewall"
+        applicationId = "uk.co.dbak91.netbyapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {
-        val ksFile = rootProject.file("release-signing/NetByApp.keystore")
-        val storePassFile = rootProject.file("release-signing/store-password.txt")
-        val keyPassFile = rootProject.file("release-signing/key-password.txt")
-        if (ksFile.exists() && storePassFile.exists() && keyPassFile.exists()) {
+        val ksFile = rootProject.file("release-signing/netbyapp-release.p12")
+        val pass = System.getenv("NETBYAPP_SIGNING_PASSWORD")
+        if (ksFile.exists() && !pass.isNullOrBlank()) {
             create("release") {
                 storeFile = ksFile
-                storePassword = storePassFile.readText().trim()
-                keyAlias = "netbyapp"
-                keyPassword = keyPassFile.readText().trim()
+                storeType = "PKCS12"
+                storePassword = pass
+                keyAlias = "netbyapp-release"
+                keyPassword = pass
             }
         }
     }

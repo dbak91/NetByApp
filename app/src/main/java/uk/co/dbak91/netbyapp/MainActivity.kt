@@ -1,4 +1,4 @@
-package com.netbyapp.firewall
+package uk.co.dbak91.netbyapp
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -132,7 +132,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        title = "NetByApp — Firewall"
+        title = "NetByApp â€” Firewall"
 
         prefs = FirewallPrefs(this)
         trafficMonitor = TrafficMonitor(this)
@@ -227,7 +227,7 @@ class MainActivity : Activity() {
 
         // --- Status Card ---
         statePill = TextView(this).apply {
-            text = "● STOPPED"
+            text = "â— STOPPED"
             textSize = 13f
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.WHITE)
@@ -284,7 +284,7 @@ class MainActivity : Activity() {
             setTextColor(Color.parseColor("#64748B"))
             background = roundedRect("#E2E8F0", null, 8)
             isEnabled = false
-            setOnClickListener { startOrApplyRules("● APPLYING...", "Rebuilding local VPN with updated rules...") }
+            setOnClickListener { startOrApplyRules("â— APPLYING...", "Rebuilding local VPN with updated rules...") }
         }
 
         val buttonRow = LinearLayout(this).apply {
@@ -294,14 +294,14 @@ class MainActivity : Activity() {
         }
         root.addView(buttonRow, matchWrap(bottomDp = 10))
 
-        // --- Collapsible "Show other options ▸" ---
+        // --- Collapsible "Show other options â–¸" ---
         val otherOptionsContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
         }
 
         val otherOptionsToggle = TextView(this).apply {
-            text = "Show other options ▸"
+            text = "Show other options â–¸"
             textSize = 13f
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.parseColor("#1D4ED8"))
@@ -310,7 +310,7 @@ class MainActivity : Activity() {
             setOnClickListener {
                 val expand = otherOptionsContainer.visibility != View.VISIBLE
                 otherOptionsContainer.visibility = if (expand) View.VISIBLE else View.GONE
-                text = if (expand) "Hide other options ▾" else "Show other options ▸"
+                text = if (expand) "Hide other options â–¾" else "Show other options â–¸"
             }
         }
         root.addView(otherOptionsToggle, matchWrap(bottomDp = 8))
@@ -322,7 +322,7 @@ class MainActivity : Activity() {
         otherOptionsContainer.addView(logPanel, matchWrap(bottomDp = 8))
         otherOptionsContainer.addView(buildManualPackageSection(), matchWrap(bottomDp = 8))
         otherOptionsContainer.addView(TextView(this).apply {
-            text = "Local VPN: Routes blocked apps into an on-device blackhole TUN. Zero INTERNET permission — no remote server, no data leaves your device."
+            text = "Local VPN: Routes blocked apps into an on-device blackhole TUN. Zero INTERNET permission â€” no remote server, no data leaves your device."
             textSize = 11f
             setTextColor(Color.parseColor("#64748B"))
         }, matchWrap(bottomDp = 8))
@@ -344,13 +344,13 @@ class MainActivity : Activity() {
         }
 
         sortByUsageButton = Button(this).apply {
-            text = "Sort: A–Z"
+            text = "Sort: Aâ€“Z"
             textSize = 12f
             setTextColor(Color.parseColor("#0F172A"))
             background = roundedRect("#E2E8F0", null, 8)
             setOnClickListener {
                 sortByUsage = !sortByUsage
-                text = if (sortByUsage) "Sort: Top Data" else "Sort: A–Z"
+                text = if (sortByUsage) "Sort: Top Data" else "Sort: Aâ€“Z"
                 renderAppList()
             }
         }
@@ -439,7 +439,7 @@ class MainActivity : Activity() {
                     setTextColor(Color.parseColor("#0F172A"))
                 })
                 addView(TextView(this@MainActivity).apply {
-                    text = "Kernel bytes & packets • Higher battery use"
+                    text = "Kernel bytes & packets â€¢ Higher battery use"
                     textSize = 11f
                     setTextColor(Color.parseColor("#C2410C"))
                 })
@@ -508,7 +508,7 @@ class MainActivity : Activity() {
         card.addView(logsRow, matchWrap(bottomDp = 6))
 
         monitoringStatusLabel = TextView(this).apply {
-            text = "Monitoring OFF • Uses Android kernel stats (no VPN proxying). Auto-offs on timer, ≤20% battery, or Battery Saver."
+            text = "Monitoring OFF â€¢ Uses Android kernel stats (no VPN proxying). Auto-offs on timer, â‰¤20% battery, or Battery Saver."
             textSize = 11f
             setTextColor(Color.parseColor("#64748B"))
         }
@@ -621,7 +621,7 @@ class MainActivity : Activity() {
 
     private fun onToggleFirewallClicked() {
         if (latestSnapshot.isRunning) {
-            showTransitionState("● STOPPING...", "Stopping local blackhole VPN...")
+            showTransitionState("â— STOPPING...", "Stopping local blackhole VPN...")
             val stopIntent = Intent(this, NetByAppVpnService::class.java).apply {
                 action = NetByAppVpnService.ACTION_STOP
             }
@@ -632,7 +632,7 @@ class MainActivity : Activity() {
                 refreshStatus()
             }, 350L)
         } else {
-            startOrApplyRules("● STARTING...", "Requesting VPN permission & starting...")
+            startOrApplyRules("â— STARTING...", "Requesting VPN permission & starting...")
         }
     }
 
@@ -688,7 +688,7 @@ class MainActivity : Activity() {
         if (isTransitioning) return
 
         if (snap.isRunning) {
-            statePill.text = "● RUNNING"
+            statePill.text = "â— RUNNING"
             statePill.background = roundedRect("#2E7D32", null, 14)
             statusCard.background = roundedRect("#ECFDF3", "#81C784", 12, 2)
             statusDetailLabel.text = snap.statusMessage
@@ -703,7 +703,7 @@ class MainActivity : Activity() {
             applyRulesButton.background = roundedRect(if (hasUnappliedChanges) "#1565C0" else "#546E7A", null, 8)
             applyRulesButton.setTextColor(Color.WHITE)
         } else {
-            statePill.text = "● STOPPED"
+            statePill.text = "â— STOPPED"
             statePill.background = roundedRect("#C62828", null, 14)
             statusCard.background = roundedRect("#FEF2F2", "#EF9A9A", 12, 2)
             statusDetailLabel.text = snap.statusMessage
@@ -864,7 +864,7 @@ class MainActivity : Activity() {
     private fun updateMonitoringCountdownLabel() {
         val remSec = ((monitoringExpiresAtMs - System.currentTimeMillis()).coerceAtLeast(0L)) / 1000L
         monitoringStatusLabel.text =
-            "● Monitoring ACTIVE • Auto-off in ${remSec / 60}m ${"%02d".format(remSec % 60)}s (or ≤20% / Battery Saver)"
+            "â— Monitoring ACTIVE â€¢ Auto-off in ${remSec / 60}m ${"%02d".format(remSec % 60)}s (or â‰¤20% / Battery Saver)"
     }
 
     private fun setMonitoringSwitchSilently(checked: Boolean) {

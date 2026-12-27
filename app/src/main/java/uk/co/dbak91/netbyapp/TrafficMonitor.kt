@@ -1,4 +1,4 @@
-package com.netbyapp.firewall
+package uk.co.dbak91.netbyapp
 
 import android.app.AppOpsManager
 import android.app.usage.NetworkStats
@@ -69,7 +69,7 @@ class TrafficMonitor(private val context: Context) {
 
     /**
      * Queries exact per-UID bytes and packets from Android's kernel NetworkStatsManager
-     * in just 2 IPC calls (Wi-Fi + Mobile) — zero VPN proxying of allowed apps.
+     * in just 2 IPC calls (Wi-Fi + Mobile) â€” zero VPN proxying of allowed apps.
      */
     @Suppress("DEPRECATION")
     fun queryAllUidStats(startMs: Long, endMs: Long): Map<Int, AppTrafficStats> {

@@ -1,4 +1,4 @@
-package com.netbyapp.firewall
+package uk.co.dbak91.netbyapp
 
 import android.app.Activity
 import android.graphics.Color
@@ -191,7 +191,7 @@ class WelcomeActivity : Activity() {
         }
 
         val heading = TextView(this).apply {
-            text = (if (selected) "●  " else "○  ") + title
+            text = (if (selected) "â—  " else "â—‹  ") + title
             textSize = 16f
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.parseColor(if (selected) "#1B5E20" else "#0F172A"))

@@ -1,4 +1,4 @@
-package com.netbyapp.firewall
+package uk.co.dbak91.netbyapp
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -42,11 +42,11 @@ class NetByAppVpnService : VpnService() {
         private const val CHANNEL_ID = "netbyapp_firewall"
         private const val NOTIFICATION_ID = 2001
 
-        const val ACTION_START_OR_UPDATE = "com.netbyapp.firewall.ACTION_START_OR_UPDATE"
-        const val ACTION_BOOT_START = "com.netbyapp.firewall.ACTION_BOOT_START"
-        const val ACTION_STOP = "com.netbyapp.firewall.ACTION_STOP"
-        const val ACTION_REQUEST_STATUS = "com.netbyapp.firewall.ACTION_REQUEST_STATUS"
-        const val ACTION_STATUS_BROADCAST = "com.netbyapp.firewall.ACTION_STATUS_BROADCAST"
+        const val ACTION_START_OR_UPDATE = "uk.co.dbak91.netbyapp.ACTION_START_OR_UPDATE"
+        const val ACTION_BOOT_START = "uk.co.dbak91.netbyapp.ACTION_BOOT_START"
+        const val ACTION_STOP = "uk.co.dbak91.netbyapp.ACTION_STOP"
+        const val ACTION_REQUEST_STATUS = "uk.co.dbak91.netbyapp.ACTION_REQUEST_STATUS"
+        const val ACTION_STATUS_BROADCAST = "uk.co.dbak91.netbyapp.ACTION_STATUS_BROADCAST"
 
         const val EXTRA_POLICY = "extra_policy"
         const val EXTRA_MODE = "extra_mode"
@@ -188,7 +188,7 @@ class NetByAppVpnService : VpnService() {
             // Establishing a VPN with 0 addAllowedApplication() calls routes ALL apps into the blackhole!
             if (policy == DefaultPolicy.ALLOW_ALL_BLOCK_SPECIFIC && selected.isEmpty()) {
                 val msg = if (mode == NetworkMode.PER_NETWORK) {
-                    "Active (monitoring $currentTransport — 0 apps blocked on this network)"
+                    "Active (monitoring $currentTransport â€” 0 apps blocked on this network)"
                 } else {
                     "Inactive (select at least one app to block)"
                 }
@@ -276,9 +276,9 @@ class NetByAppVpnService : VpnService() {
             drainThread = thread
 
             val summary = if (policy == DefaultPolicy.BLOCK_ALL_ALLOW_SPECIFIC) {
-                "Active ($currentTransport) — blocking ALL except ${applied.size} allowed app(s)"
+                "Active ($currentTransport) â€” blocking ALL except ${applied.size} allowed app(s)"
             } else {
-                "Active ($currentTransport) — blocking ${applied.size} app(s)"
+                "Active ($currentTransport) â€” blocking ${applied.size} app(s)"
             }
             updateState(true, summary, currentTransport)
             Log.i(TAG, summary)
@@ -408,7 +408,7 @@ class NetByAppVpnService : VpnService() {
         // startForeground() keeps full FGS survival priority while Android suppresses the shade notification.
         val notification = builder
             .setContentTitle("NetByApp Firewall Active")
-            .setContentText("$modeLabel • $currentTransport")
+            .setContentText("$modeLabel â€¢ $currentTransport")
             .setSmallIcon(android.R.drawable.ic_lock_lock)
             .setOngoing(true)
             .setContentIntent(pending)

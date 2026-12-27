@@ -2,6 +2,12 @@
 
 **"Your apps. Your internet. Your control."**
 
+- **Website:** [dbak91.co.uk/projects/netbyapp.html](https://dbak91.co.uk/projects/netbyapp.html)
+- **Android Package ID:** `uk.co.dbak91.netbyapp`
+- **Releases:** [GitHub Releases](https://github.com/dbak91/NetByApp/releases/latest) (signed under `dbak91.co.uk`, with SHA-256 checksums)
+
+> **Upgrading from v1.0.0:** From v1.0.1 onward, NetByApp uses the `uk.co.dbak91.netbyapp` package ID and a dedicated `dbak91.co.uk` release signing key. Please uninstall the previous `com.netbyapp.firewall` build before installing v1.0.1+.
+
 NetByApp lets ordinary Android users block or allow internet access per app **without root**, **without a remote VPN server**, **without ads or subscriptions**, and **without slowing down allowed apps**.
 
 ---
@@ -60,8 +66,9 @@ Requirements: JDK 17/21 and Android SDK 36 (`local.properties` with `sdk.dir=...
 # Debug APK
 .\gradlew.bat assembleDebug
 
-# R8-minified Release APK (signed if local release-signing/ keystore exists)
-.\gradlew.bat assembleRelease
+# Signed Release APK (DPAPI PKCS12 signing under dbak91.co.uk)
+.\scripts\Initialize-ReleaseSigning.ps1 # first release only
+.\scripts\Publish-Sideload.ps1
 ```
 
-Release signing keys live locally in `release-signing/` and are excluded from Git via `.gitignore`.
+Release signing keys live locally in `release-signing/` (`netbyapp-release.p12` + DPAPI-encrypted `password.dpapi`) and are excluded from Git via `.gitignore`.

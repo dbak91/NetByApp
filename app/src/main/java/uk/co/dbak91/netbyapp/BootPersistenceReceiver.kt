@@ -1,4 +1,4 @@
-package com.netbyapp.firewall
+package uk.co.dbak91.netbyapp
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -8,7 +8,7 @@ import android.os.Build
 import android.util.Log
 
 /**
- * Silently restarts NetByAppVpnService after device reboot (post-unlock BOOT_COMPLETED only —
+ * Silently restarts NetByAppVpnService after device reboot (post-unlock BOOT_COMPLETED only â€”
  * intentionally NOT DirectBootAware so Credential Encrypted SharedPreferences never crash).
  */
 class BootPersistenceReceiver : BroadcastReceiver() {
