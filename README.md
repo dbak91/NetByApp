@@ -10,6 +10,12 @@
 
 NetByApp lets ordinary Android users block or allow internet access per app **without root**, **without a remote VPN server**, **without ads or subscriptions**, and **without slowing down allowed apps**.
 
+<img width="864" height="846" alt="Screenshot_20261221-094727" src="https://github.com/user-attachments/assets/1221e631-91de-4060-83dc-acf2fac5b09d" />
+
+<img width="864" height="1920" alt="Screenshot_20261221-094743" src="https://github.com/user-attachments/assets/458dcf84-79d1-46ed-859b-3fee5671fc58" />
+
+
+
 ---
 
 ## Why NetByApp? (Core USPs)
