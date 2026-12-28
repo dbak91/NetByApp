@@ -30,6 +30,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:theme="@style/dbak91_splash_theme"
             android:exported="true"
             android:launchMode="singleTop">
             <intent-filter>

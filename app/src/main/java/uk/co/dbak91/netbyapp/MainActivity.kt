@@ -131,7 +131,9 @@ class MainActivity : Activity() {
     private val timeFormat = SimpleDateFormat("HH:mm:ss", Locale.US)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        Dbak91Splash.restoreTheme(this)
         super.onCreate(savedInstanceState)
+        Dbak91Splash.restoreBackground(this)
         title = "NetByApp â€” Firewall"
 
         prefs = FirewallPrefs(this)
